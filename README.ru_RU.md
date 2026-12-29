@@ -1,34 +1,35 @@
-[English](/README.md) | [فارسی](/README.fa_IR.md) | [العربية](/README.ar_EG.md) | [中文](/README.zh_CN.md) | [Español](/README.es_ES.md) | [Русский](/README.ru_RU.md)
+# 3x-ui SG
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./media/3x-ui-dark.png">
-    <img alt="3x-ui" src="./media/3x-ui-light.png">
-  </picture>
-</p>
+[![SG v3.11.0-sg1](https://img.shields.io/badge/SG-v3.11.0--sg1-168754)](https://github.com/ShiGuangDe/3x-ui-sg/releases/tag/v3.11.0-sg1) [![GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](./LICENSE)
 
-[![Release](https://img.shields.io/github/v/release/mhsanaei/3x-ui.svg)](https://github.com/MHSanaei/3x-ui/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/mhsanaei/3x-ui/release.yml.svg)](https://github.com/MHSanaei/3x-ui/actions)
-[![GO Version](https://img.shields.io/github/go-mod/go-version/mhsanaei/3x-ui.svg)](#)
-[![Downloads](https://img.shields.io/github/downloads/mhsanaei/3x-ui/total.svg)](https://github.com/MHSanaei/3x-ui/releases/latest)
-[![License](https://img.shields.io/badge/license-GPL%20V3-blue.svg?longCache=true)](https://www.gnu.org/licenses/gpl-3.0.en.html)
-[![Go Reference](https://pkg.go.dev/badge/github.com/mhsanaei/3x-ui/v3.svg)](https://pkg.go.dev/github.com/mhsanaei/3x-ui/v3)
-[![Go Report Card](https://goreportcard.com/badge/github.com/mhsanaei/3x-ui/v3)](https://goreportcard.com/report/github.com/mhsanaei/3x-ui/v3)
+[简体中文](./README.md) · [English](./PINNED-MIRROR.md) · [Español](./README.es_ES.md) · [Русский](./README.ru_RU.md) · [العربية](./README.ar_EG.md) · [فارسی](./README.fa_IR.md)
 
-**3X-UI** — продвинутая панель управления с открытым исходным кодом на основе веб-интерфейса, разработанная для управления сервером Xray-core. Предоставляет удобный интерфейс для настройки и мониторинга различных VPN и прокси-протоколов.
+**3x-ui SG** — веб-панель для управления серверами Xray, клиентами, маршрутизацией и подписками. Стабильный выпуск [v3.11.0-sg1](https://github.com/ShiGuangDe/3x-ui-sg/releases/tag/v3.11.0-sg1) основан на [3x-ui v3.11.0](https://github.com/MHSanaei/3x-ui/releases/tag/v3.11.0). В SG убрана реклама со страницы входа и со страницы состояния системы. Расширенные настройки доступны в боковом меню.
+
+[Скачать](https://github.com/ShiGuangDe/3x-ui-sg/releases/tag/v3.11.0-sg1) · [SHA256SUMS](https://github.com/ShiGuangDe/3x-ui-sg/releases/download/v3.11.0-sg1/SHA256SUMS) · [Исходный код](https://github.com/ShiGuangDe/3x-ui-sg/tree/v3.11.0-sg1) · [Обновление и откат (на китайском языке)](./RELEASE-SG311.md)
 
 > [!IMPORTANT]
 > Этот проект предназначен только для личного использования, пожалуйста, не используйте его в незаконных целях и в производственной среде.
 
-Как улучшенная версия оригинального проекта X-UI, 3X-UI обеспечивает повышенную стабильность, более широкую поддержку протоколов и дополнительные функции.
+## Установка на новый сервер Linux
 
-## Быстрый старт
+Выполните команду от имени `root`. Выберите SQLite или PostgreSQL. Сохраните полный адрес панели и данные для входа.
 
+```bash
+curl -fL https://raw.githubusercontent.com/ShiGuangDe/3x-ui-sg/v3.11.0-sg1/install.sh -o /root/3x-ui-sg-install.sh &&
+  bash /root/3x-ui-sg-install.sh v3.11.0-sg1
 ```
-bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/install.sh)
+
+## Обновление установленной панели SG в Linux
+
+Если у вас установлен последний тестовый пакет, совпадающий с пакетом стабильного выпуска, переустановка не нужна. Перед обновлением старой версии под управлением systemd или OpenRC сохраните копии базы данных, внешних сертификатов и пользовательских настроек. Для PostgreSQL нужны `pg_dump` и `pg_restore`. Выполните команду от имени `root` и не закрывайте терминал до завершения обновления.
+
+```bash
+curl -fL https://raw.githubusercontent.com/ShiGuangDe/3x-ui-sg/v3.11.0-sg1/update.sh -o /root/3x-ui-sg-update.sh &&
+  bash /root/3x-ui-sg-update.sh sg v3.11.0-sg1
 ```
 
-Полную документацию смотрите в [вики проекта](https://github.com/MHSanaei/3x-ui/wiki).
+Обновление сохраняет установленное ядро Xray. Запишите путь к резервной копии. Для отката восстановите и программу, и базу данных из одной и той же копии.
 
 ## Особая благодарность
 
@@ -45,7 +46,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/install.s
 
 - [terraform-provider-3x-ui](https://github.com/batonogov/terraform-provider-threexui) (Лицензия: **MIT**): _Управление входящими, клиентами, настройками панели и конфигурацией Xray через код с помощью Terraform / OpenTofu._
 
-## Поддержка проекта
+## Поддержка исходного проекта MHSanaei/3x-ui
 
 **Если этот проект полезен для вас, вы можете поставить ему**:star2:
 
@@ -53,11 +54,11 @@ bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/install.s
 <img src="./media/default-yellow.png" alt="Buy Me A Coffee" style="height: 70px !important;width: 277px !important;" >
 </a>
 
-</br>
+<br>
 <a href="https://nowpayments.io/donation/hsanaei" target="_blank" rel="noreferrer noopener">
    <img src="./media/donation-button-black.svg" alt="Crypto donation button by NOWPayments">
 </a>
 
-## Звезды с течением времени
+## Звёзды исходного проекта
 
 [![Stargazers over time](https://starchart.cc/MHSanaei/3x-ui.svg?variant=adaptive)](https://starchart.cc/MHSanaei/3x-ui)
