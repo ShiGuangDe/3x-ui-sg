@@ -1,63 +1,60 @@
-[English](/README.md) | [فارسی](/README.fa_IR.md) | [العربية](/README.ar_EG.md) | [中文](/README.zh_CN.md) | [Español](/README.es_ES.md) | [Русский](/README.ru_RU.md)
+# 3x-ui SG
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./media/3x-ui-dark.png">
-    <img alt="3x-ui" src="./media/3x-ui-light.png">
-  </picture>
-</p>
+[![正式版](https://img.shields.io/github/v/release/ShiGuangDe/3x-ui-sg?label=SG&color=168754)](https://github.com/ShiGuangDe/3x-ui-sg/releases/tag/v3.11.0-sg1) [![许可证](https://img.shields.io/badge/license-GPL--3.0-blue)](./LICENSE)
 
-[![Release](https://img.shields.io/github/v/release/mhsanaei/3x-ui.svg)](https://github.com/MHSanaei/3x-ui/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/mhsanaei/3x-ui/release.yml.svg)](https://github.com/MHSanaei/3x-ui/actions)
-[![GO Version](https://img.shields.io/github/go-mod/go-version/mhsanaei/3x-ui.svg)](#)
-[![Downloads](https://img.shields.io/github/downloads/mhsanaei/3x-ui/total.svg)](https://github.com/MHSanaei/3x-ui/releases/latest)
-[![License](https://img.shields.io/badge/license-GPL%20V3-blue.svg?longCache=true)](https://www.gnu.org/licenses/gpl-3.0.en.html)
-[![Go Reference](https://pkg.go.dev/badge/github.com/mhsanaei/3x-ui/v3.svg)](https://pkg.go.dev/github.com/mhsanaei/3x-ui/v3)
-[![Go Report Card](https://goreportcard.com/badge/github.com/mhsanaei/3x-ui/v3)](https://goreportcard.com/report/github.com/mhsanaei/3x-ui/v3)
+3x-ui SG 是基于 [3x-ui](https://github.com/MHSanaei/3x-ui) 定制的 Xray 管理面板。你可以在浏览器里管理服务器、入站和客户端，配置路由与订阅，查看流量和运行状态。
 
-**3X-UI** — 一个基于网页的高级开源控制面板，专为管理 Xray-core 服务器而设计。它提供了用户友好的界面，用于配置和监控各种 VPN 和代理协议。
+**当前正式版 [v3.11.0-sg1](https://github.com/ShiGuangDe/3x-ui-sg/releases/tag/v3.11.0-sg1)** 基于上游 v3.11.0。版本末尾的 `sg1` 表示这个上游版本的第一次 SG 发布。它比 `v3.1.0-sg3` 新。
+
+[下载与发布说明](https://github.com/ShiGuangDe/3x-ui-sg/releases/tag/v3.11.0-sg1) · [升级及回退](./RELEASE-SG311.md) · [本版源码](https://github.com/ShiGuangDe/3x-ui-sg/tree/v3.11.0-sg1) · [历史版本](https://github.com/ShiGuangDe/3x-ui-sg/releases)
+
+## 新版变化
+
+- **界面更简洁**　移除登录页、系统状态页广告和赞助商入口，保留主题切换、多语言和侧栏固定功能。
+- **常用设置更容易找**　路由页默认显示「路由规则」，「高级配置」可直接从侧栏打开。简体中文菜单中的「节点」和「主机」分别改名为「服务器」和「订阅主机」。
+- **更新更清晰**　面板与 Xray 分别显示版本。SG 更新会校验 SHA-256，备份程序和数据库，替换或启动失败时尝试恢复。也可以切换到官方渠道，切换后会失去 SG 定制功能。
+
+## Linux 全新安装
+
+在新服务器上以 root 身份运行以下命令，按提示完成配置。命令固定安装本次正式版。
+
+```bash
+curl -fL https://raw.githubusercontent.com/ShiGuangDe/3x-ui-sg/v3.11.0-sg1/install.sh -o /root/3x-ui-sg-install.sh &&
+  bash /root/3x-ui-sg-install.sh v3.11.0-sg1
+```
+
+## 已有面板升级
+
+**无需卸载。** 先备份重要数据和外部证书，并安排短暂停机。已使用本次预发布最终安装包的用户无需重装。
+
+```bash
+curl -fL https://raw.githubusercontent.com/ShiGuangDe/3x-ui-sg/v3.11.0-sg1/update.sh -o /root/3x-ui-sg-update.sh &&
+  bash /root/3x-ui-sg-update.sh sg v3.11.0-sg1
+```
+
+升级后执行 `/usr/local/x-ui/x-ui -v` 确认版本，并检查面板登录、订阅和客户端连接。原有 Xray 内核及地理文件会保留。后续可运行 `x-ui update` 选择更新渠道。
 
 > [!IMPORTANT]
-> 本项目仅用于个人使用和通信，请勿将其用于非法目的，请勿在生产环境中使用。
+> 请保存更新日志中的备份目录。回退到 SG3 时必须同时恢复升级前的程序和数据库。只替换旧版程序可能导致数据不兼容。详见[后台升级和完整回退步骤](./RELEASE-SG311.md)。
 
-作为原始 X-UI 项目的增强版本，3X-UI 提供了更好的稳定性、更广泛的协议支持和额外的功能。
+## 手动下载
 
-## 快速开始
+| 系统 | 在[发布页](https://github.com/ShiGuangDe/3x-ui-sg/releases/tag/v3.11.0-sg1)选择的文件 |
+| --- | --- |
+| Linux x86-64 | `x-ui-linux-amd64.tar.gz` |
+| Linux ARM64 | `x-ui-linux-arm64.tar.gz` |
+| Linux 其他架构 | 按架构选择 386、armv5、armv6、armv7 或 s390x 包 |
+| Windows x64 | 解压 `x-ui-windows-amd64.zip`，运行 `x-ui.exe` 或 `3x-ui.exe` |
 
-```
-bash <(curl -Ls https://raw.githubusercontent.com/Teminuosi/3x-ui/main/install.sh)
-```
+下载后请用同一发布页的 `SHA256SUMS` 或对应的 `.sha256` 文件核对完整性。
 
-完整文档请参阅 [项目Wiki](https://github.com/MHSanaei/3x-ui/wiki)。
+## 源码与旧版
 
-## 特别感谢
+编译本版请检出 [`v3.11.0-sg1` 标签](https://github.com/ShiGuangDe/3x-ui-sg/tree/v3.11.0-sg1)。主分支保留旧版面板源码，安装和更新脚本已同步到本次正式版。使用旧版的用户可查阅 [v3.1.0 系列文档](https://github.com/ShiGuangDe/3x-ui-sg/blob/7c685cb1b5971ec602343496193dfbbf4e29c2be/README.md)和[版本说明](./PINNED-MIRROR.md)。
 
-- [alireza0](https://github.com/alireza0/)
+本项目仅供个人学习和合法使用，不建议用于生产环境。
+## 致谢与开源协议
 
-## 致谢
-
-- [Iran v2ray rules](https://github.com/chocolate4u/Iran-v2ray-rules) (许可证: **GPL-3.0**): _增强的 v2ray/xray 和 v2ray/xray-clients 路由规则，内置伊朗域名，专注于安全性和广告拦截。_
-- [Russia v2ray rules](https://github.com/runetfreedom/russia-v2ray-rules-dat) (许可证: **GPL-3.0**): _此仓库包含基于俄罗斯被阻止域名和地址数据自动更新的 V2Ray 路由规则。_
-
-## 社区工具
-
-社区围绕 3x-ui 构建的工具和集成。
-
-- [terraform-provider-3x-ui](https://github.com/batonogov/terraform-provider-threexui) (许可证: **MIT**): _使用 Terraform / OpenTofu 通过代码管理入站、客户端、面板设置和 Xray 配置。_
-
-## 支持项目
-
-**如果这个项目对您有帮助，您可以给它一个**:star2:
-
-<a href="https://www.buymeacoffee.com/MHSanaei" target="_blank">
-<img src="./media/default-yellow.png" alt="Buy Me A Coffee" style="height: 70px !important;width: 277px !important;" >
-</a>
-
-</br>
-<a href="https://nowpayments.io/donation/hsanaei" target="_blank" rel="noreferrer noopener">
-   <img src="./media/donation-button-black.svg" alt="Crypto donation button by NOWPayments">
-</a>
-
-## 随时间变化的星标数
-
-[![Stargazers over time](https://starchart.cc/MHSanaei/3x-ui.svg?variant=adaptive)](https://starchart.cc/MHSanaei/3x-ui)
+- 本项目基于 [MHSanaei/3x-ui](https://github.com/MHSanaei/3x-ui)（GPL-3.0）二次开发，遵循 **GPL-3.0** 协议开源。
+- 特别感谢 [alireza0](https://github.com/alireza0/)。
+- 路由规则致谢：[Iran v2ray rules](https://github.com/chocolate4u/Iran-v2ray-rules)（GPL-3.0）、[Russia v2ray rules](https://github.com/runetfreedom/russia-v2ray-rules-dat)（GPL-3.0）。
